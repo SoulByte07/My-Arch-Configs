@@ -10,7 +10,7 @@ while true; do
     sleep $(( WORK_MINS * 60 ))
     
     # 2. Break Prompt
-    notify-send "Pomodoro Timer" "Take a break."
+    notify-send -a "Pomodoro Timer" "Take a break."
     sleep 5
     CHOICE=$(echo -e "Yes\nNo" | tofi     
         --prompt-text "Pomodoro Timer: break?" \
@@ -30,8 +30,8 @@ while true; do
         # --- SCRIPT PAUSES HERE ---
         # It will only continue once you manually wake the laptop back up.
         
-        notify-send "Pomodoro Timer" "Welcome Back"
+        notify-send -u low -a "Pomodoro Timer" "Welcome Back"
     else
-        notify-send "Pomodoro Timer" "Skipped Continuing work."
+        notify-send -u low -a "Pomodoro Timer" "Skipped Continuing work."
     fi
 done

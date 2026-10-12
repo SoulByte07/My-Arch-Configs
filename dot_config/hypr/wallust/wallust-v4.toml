@@ -46,6 +46,9 @@ rofi.target = '~/.config/hypr/rofi/wallust/colors-rofi.rasi'
 waybar.template = 'colors-waybar.css'
 waybar.target = '~/.config/hypr/waybar/wallust/colors-waybar.css'
 
+dunst.template = 'dunstrc.conf'
+dunst.target = '~/.config/dunst/dunstrc.d/dunstrc.conf'
+
 ghostty.template = 'colors-ghostty.conf'
 ghostty.target = '~/.config/ghostty/wallust.conf'
 

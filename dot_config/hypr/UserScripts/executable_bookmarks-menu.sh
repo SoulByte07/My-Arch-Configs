@@ -71,7 +71,7 @@ work"
 
     mkdir -p "$bm_dir/$tag"
     printf '%s\n%s\n' "$url" "$browser" > "$bm_dir/$tag/$name"
-    notify-send 'Bookmark Saved' "'$name' will open in $browser"
+    notify-send -a "Bookmark Menu" 'Bookmark Saved' "'$name' will open in $browser"
     exit 0
 fi
 
@@ -82,7 +82,7 @@ name="${rest%%: *}"
 file_path="$bm_dir/$tag/$name"
 
 [ -f "$file_path" ] || {
-    notify-send 'Bookmark Error' "Cannot find file: $file_path"
+    notify-send -a "Bookmark Menu" 'Bookmark Error' "Cannot find file: $file_path"
     exit 1
 }
 

@@ -137,6 +137,11 @@ fi
 # reload swaync config and CSS (asynchronous to prevent DBus timeout delays)
 (swaync-client -R -rs --skip-wait >/dev/null 2>&1 &)
 
+# reload dunst config in-place
+if command -v dunstctl >/dev/null 2>&1 && pgrep -x dunst >/dev/null 2>&1; then
+  dunstctl reload >/dev/null 2>&1 || true
+fi
+
 # reload / restart nwg-dock-hyprland if running
 if pgrep -x "nwg-dock-hyprla" >/dev/null 2>&1 || pgrep -x "nwg-dock-hyprland" >/dev/null 2>&1 || pgrep -f "nwg-dock-hyprland" >/dev/null 2>&1; then
   "${SCRIPTSDIR}/Dock.sh" --restart >/dev/null 2>&1 &

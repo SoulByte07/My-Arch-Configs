@@ -54,6 +54,13 @@ while true; do
     fi
 
     if [ -n "$result" ]; then
+        # Chain previous result if input starts with an operator (+, -, *, /, ^, %, etc.)
+        if [[ -n "$calc_result" && "$result" =~ ^[[:space:]]*([+*/\^%xX]|-) ]]; then
+            result="${calc_result}${result}"
+        elif [[ -n "$calc_result" && "$result" =~ [aA][nN][sS] ]]; then
+            result="${result//[aA][nN][sS]/$calc_result}"
+        fi
+
         calc_result=$(qalc -t "$result")
         echo "$calc_result" | wl-copy
     fi

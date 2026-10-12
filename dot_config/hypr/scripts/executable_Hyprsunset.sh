@@ -27,6 +27,7 @@ ensure_state() {
 }
 
 stop_hyprsunset() {
+  systemctl --user stop hyprsunset-daemon.service 2>/dev/null || true
   if pgrep -x hyprsunset >/dev/null 2>&1; then
     pkill -x hyprsunset 2>/dev/null || true
     for _ in {1..5}; do
@@ -71,11 +72,15 @@ cmd_on() {
     else
       # Otherwise ensure any stale process is cleaned up and start fresh
       stop_hyprsunset
-      nohup hyprsunset -t "$TARGET_TEMP" >/dev/null 2>&1 &
+      if command -v systemd-run >/dev/null 2>&1; then
+        systemd-run --user --unit=hyprsunset-daemon hyprsunset -t "$TARGET_TEMP" >/dev/null 2>&1 || nohup hyprsunset -t "$TARGET_TEMP" >/dev/null 2>&1 &
+      else
+        nohup hyprsunset -t "$TARGET_TEMP" >/dev/null 2>&1 &
+      fi
     fi
   fi
   echo on > "$STATE_FILE"
-  notify-send -u low "Hyprsunset: Enabled" "${TARGET_TEMP}K" || true
+  notify-send -a "HyprSunset" -u low "Hyprsunset: Enabled" "${TARGET_TEMP}K" || true
 }
 
 cmd_off() {
@@ -95,7 +100,7 @@ cmd_off() {
     fi
   fi
   echo off > "$STATE_FILE"
-  notify-send -u low "Hyprsunset: Disabled" || true
+  notify-send -a "HyprSunset" -u low "Hyprsunset: Disabled" || true
 }
 
 cmd_toggle() {

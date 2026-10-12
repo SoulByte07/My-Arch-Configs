@@ -60,7 +60,7 @@ send_notification() {
   if command -v dunstify >/dev/null 2>&1; then
     dunstify -h int:suppress-sound:1 -I "$icon" -u low -t "$NOTIFICATION_TIMEOUT_MS" -r 4242 "System monitor" "$msg"
   elif command -v notify-send >/dev/null 2>&1; then
-    notify-send -h int:suppress-sound:1 -u low -t "$NOTIFICATION_TIMEOUT_MS" "System monitor" "$msg"
+    notify-send -a "System-Monitor" -h int:suppress-sound:1 -u low -t "$NOTIFICATION_TIMEOUT_MS" "System monitor" "$msg"
   else
     printf '%s\n' "$msg" >&2
   fi

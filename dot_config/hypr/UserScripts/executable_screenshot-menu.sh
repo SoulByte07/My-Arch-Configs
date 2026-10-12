@@ -40,7 +40,7 @@ capture_edit() {
         grim - | satty --filename - "${satty_flags[@]}" 2>> "$log_file"
     fi
     
-    [ $? -eq 0 ] && notify-send "Screenshot" "Editor closed."
+    [ $? -eq 0 ] && notify-send -a "Screenshot" "Screenshot" "Editor closed."
 }
 
 # Function: Capture Direct (Save & Copy)
@@ -54,7 +54,7 @@ capture_direct() {
     
     if [ $? -eq 0 ]; then
         wl-copy < "$filename"
-        notify-send "Screenshot" "Saved & Copied: $(basename "$filename")"
+        notify-send -a "Screenshot" "Screenshot" "Saved & Copied: $(basename "$filename")"
     else
         echo "Grim failed to capture." >> "$log_file"
     fi

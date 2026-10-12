@@ -19,7 +19,9 @@ window {
 /* ---- Entry ---- */
 entry {
   expand: true;
-  placeholder: " 🧮 Calculate";
+  placeholder: " Calculate";
+  placeholder-color: @foreground;
+  text-color: @foreground;
 }
 
 listview {enable: false;}

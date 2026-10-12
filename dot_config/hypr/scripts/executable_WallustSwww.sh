@@ -114,6 +114,12 @@ reload_running_waybar_colors() {
   return 0
 }
 
+reload_running_dunst_colors() {
+  if command -v dunstctl >/dev/null 2>&1 && pgrep -x dunst >/dev/null 2>&1; then
+    dunstctl reload >/dev/null 2>&1 || true
+  fi
+}
+
 # Inputs and paths
 passed_path="${1:-}"
 rofi_link="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/rofi/.current_wallpaper"
@@ -207,6 +213,7 @@ wallust_targets=(
   "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/waybar/wallust/colors-waybar.css"
   "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/rofi/wallust/colors-rofi.rasi"
   "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallust/wallust-hyprland.conf"
+  "${XDG_CONFIG_HOME:-$HOME/.config}/dunst/dunstrc.d/dunstrc.conf"
 )
 for target in "${wallust_targets[@]}"; do
   mkdir -p "$(dirname "$target")"
@@ -234,6 +241,7 @@ fi
 ensure_wallust_waybar_style
 reload_running_cava_colors
 reload_running_waybar_colors
+reload_running_dunst_colors
 
 # Normalize Rofi selection colors to a brighter accent and readable foreground
 rofi_colors="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/rofi/wallust/colors-rofi.rasi"

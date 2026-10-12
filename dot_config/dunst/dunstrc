@@ -184,7 +184,7 @@
     #   %n  progress value if set without any extra characters
     #   %%  literal %
     # Markup is allowed
-    format = "<b>%a</b>\n%s\n<span foreground='#cdd6f4'>%b</span>"
+    format = "<b>%a</b>\n%s\n%b"
 
     # Alignment of message text.
     # Possible values are "left", "center" and "right".
@@ -365,7 +365,6 @@
     foreground = "#a6adc8"
     frame_color = "#74c7ec"
     timeout = 5
-    script = /home/soul/.config/dunst/notification-sound.sh
     # Icon for notifications with low urgency
     default_icon = /home/soul/.config/dunst/Icons/Notification.png
 

@@ -20,7 +20,7 @@ command_text=$(echo "$selection" | awk -F '  »  ' '{print $2}')
 
 # Copy pure command to Wayland clipboard
 echo -n "$command_text" | wl-copy
-notify-send "Cheat Sheet" "Copied: $command_text"
+notify-send -a "Cheat Sheet" "Cheat Sheet" "Copied: $command_text"
 
 # 5. Display for reading (Colors applied HERE, safely)
 clear

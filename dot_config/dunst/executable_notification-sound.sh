@@ -19,6 +19,12 @@ done
 
 # Dunst passes urgency (LOW, NORMAL, or CRITICAL) as the 5th argument
 urgency="${5:-NORMAL}"
+
+# Do not play sound for low urgency notifications
+if [ "$urgency" = "LOW" ] || [ "${DUNST_URGENCY:-}" = "LOW" ]; then
+    exit 0
+fi
+
 sound_dir="${HOME}/.config/dunst/Sounds/"
 
 if [ "$urgency" = "CRITICAL" ]; then

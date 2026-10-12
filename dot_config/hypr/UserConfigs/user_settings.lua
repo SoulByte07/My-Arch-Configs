@@ -64,16 +64,11 @@ hl.config({
     hide_on_key_press = true,     -- hide cursor while typing
   },
 })
-
--- Example:
--- hl.config({
---   general = {
---     gaps_in = 4,
---     gaps_out = 8,
---     border_size = 1,
---   },
--- })
---
+hl.config({
+  general = {
+    layout = "master",
+  },
+})
 
 -- Disable cursor being centered when swap workspaces
 --

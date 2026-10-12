@@ -32,6 +32,7 @@ send_notification() {
     local icon_path=$2
 
     notify-send -e \
+        -a "Brightness Control" \
         -h string:x-canonical-private-synchronous:brightness_notif \
         -h int:value:"$brightness" \
         -u low \

@@ -51,14 +51,27 @@ fallback = [
 rules = [
   { url = "*/", use = "folder" },
 
+  # Text, code, config, dotfiles, and empty files
   { mime = "text/*", use = "text" },
-  { mime = "image/*", use = "image" },
-  { mime = "video/*", use = "video" },
-  { mime = "application/octet-stream", use = "video" },
-  { mime = "audio/*", use = "audio" },
   { mime = "inode/x-empty", use = "text" },
   { mime = "application/json", use = "text" },
+  { mime = "application/javascript", use = "text" },
+  { mime = "application/x-sh", use = "text" },
+  { mime = "application/toml", use = "text" },
+  { mime = "application/xml", use = "text" },
+  { mime = "application/yaml", use = "text" },
+  { mime = "application/x-yaml", use = "text" },
+  { mime = "application/x-subrip", use = "text" },
 
+  # Media & Documents
+  { mime = "image/*", use = "image" },
+  { mime = "video/*", use = "video" },
+  { mime = "audio/*", use = "audio" },
+  { mime = "application/pdf", use = "document" },
+  { mime = "application/epub+zip", use = "document" },
+  { mime = "application/x-mobipocket-ebook", use = "document" },
+
+  # Archives
   { mime = "application/zip", use = "archive" },
   { mime = "application/gzip", use = "archive" },
   { mime = "application/x-bzip", use = "archive" },
@@ -66,10 +79,8 @@ rules = [
   { mime = "application/x-tar", use = "archive" },
   { mime = "application/x-7z-compressed", use = "archive" },
   { mime = "application/x-rar", use = "archive" },
-  { mime = "application/pdf", use = "document" },
-  { mime = "application/epub+zip", use = "document" },
-  { mime = "application/x-mobipocket-ebook", use = "document" },
 
+  # Fallback for all other file formats -> xdg-open
   { mime = "*", use = "fallback" },
 ]
 
