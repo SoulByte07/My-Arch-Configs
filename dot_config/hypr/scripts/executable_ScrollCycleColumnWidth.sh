@@ -43,7 +43,7 @@ if [[ -z "$column_width" || "$column_width" == "null" ]]; then
   exit 0
 fi
 
-presets=(0.25 0.33 0.5 0.66 0.75 1.0)
+presets=(0.33 0.5 0.8 1.0)
 closest_idx=0
 best_diff=""
 

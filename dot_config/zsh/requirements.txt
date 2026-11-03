@@ -1,0 +1,26 @@
+# Alpine Linux Package Manifest
+# To install: 
+# 1. Ensure community and testing repositories are enabled in /etc/apk/repositories:
+#    echo "https://dl-cdn.alpinelinux.org/alpine/v3.20/community" >> /etc/apk/repositories
+#    echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
+# 2. Run: apk update && apk add $(grep -v '^#' techStack.txt)
+
+zsh
+zsh-theme-powerlevel10k
+fzf
+zoxide
+# thefuck
+eza
+bat
+delta
+neovim
+chezmoi
+lazygit
+trash-cli
+pipx
+tmux
+wl-clipboard
+git
+fd
+ripgrep
+curl

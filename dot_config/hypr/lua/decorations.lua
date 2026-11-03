@@ -20,9 +20,9 @@ local inactive_col = wallust.color10 or "rgba(5f6578ff)"
 
 hl.config({
   general = {
-    border_size = 1,
-    gaps_in = 4,
-    gaps_out = 6,
+    border_size = 3,
+    gaps_in = 10,
+    gaps_out = 10,
     col = {
       active_border = active_col,
       inactive_border = inactive_col,

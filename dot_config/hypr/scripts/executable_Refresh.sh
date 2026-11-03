@@ -142,6 +142,12 @@ if command -v dunstctl >/dev/null 2>&1 && pgrep -x dunst >/dev/null 2>&1; then
   dunstctl reload >/dev/null 2>&1 || true
 fi
 
+# reload / restart mangobar if running
+if pgrep -x mangobar >/dev/null 2>&1; then
+  pkill -x mangobar 2>/dev/null || true
+  mangobar -c "$HOME/.config/mango/mangobar/config.jsonc" -s "$HOME/.config/mango/mangobar/style.css" >/dev/null 2>&1 &
+fi
+
 # reload / restart nwg-dock-hyprland if running
 if pgrep -x "nwg-dock-hyprla" >/dev/null 2>&1 || pgrep -x "nwg-dock-hyprland" >/dev/null 2>&1 || pgrep -f "nwg-dock-hyprland" >/dev/null 2>&1; then
   "${SCRIPTSDIR}/Dock.sh" --restart >/dev/null 2>&1 &

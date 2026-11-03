@@ -252,11 +252,11 @@ tooltip label {
 }
 
 #clock {
-  color: @color13;
+  color: @foreground;
 }
 
 #clock:hover {
-  color: @color13;
+  color: @foreground;
   background: @background;
   border: 2px solid @color13;
 }

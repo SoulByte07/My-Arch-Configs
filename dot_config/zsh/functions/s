@@ -1,0 +1,9 @@
+# s() {
+#   session=$(sesh list | tv)
+#   if [[ -n "$session" ]]; then
+#     sesh connect "$session"
+#   fi
+# }
+s() {
+    ~/.config/tmux/scripts/tv-sessionizer
+}

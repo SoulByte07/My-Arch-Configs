@@ -1,0 +1,32 @@
+# Optimized Trash function with 'Y' as default
+rm() {
+    if command -v trash-put >/dev/null 2>&1; then
+        if [ "$#" -gt 3 ]; then
+            # We use Y in uppercase to signal it is the default
+            printf "Confirm: Move %s items to trash? [Y/n]: " "$#"
+            read -r response
+            
+            # If response is empty, it becomes 'y'
+            response=${response:-y}
+
+            case "$response" in
+                [yY]) 
+                    trash-put "$@" 
+                    ;;
+                *) 
+                    echo "Aborted." 
+                    return 1 
+                    ;;
+            esac
+        else
+            trash-put "$@"
+        fi
+    else
+        # Fallback for minimal Alpine environments
+        /usr/bin/rm -I --preserve-root "$@"
+    fi
+}
+
+# Sample Input: rm file1 file2 file3 file4
+# Action: Just press [Enter]
+# Expected Output: (Files move to trash because 'y' was the default)

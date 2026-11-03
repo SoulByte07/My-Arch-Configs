@@ -50,6 +50,7 @@ fallback = [
 [open]
 rules = [
   { url = "*/", use = "folder" },
+  { url = "*.md", use = "text" },
 
   # Text, code, config, dotfiles, and empty files
   { mime = "text/*", use = "text" },
@@ -61,7 +62,9 @@ rules = [
   { mime = "application/xml", use = "text" },
   { mime = "application/yaml", use = "text" },
   { mime = "application/x-yaml", use = "text" },
-  { mime = "application/x-subrip", use = "text" },
+  { mime = "application/x-markdown", use = "text" },
+  { mime = "text/markdown", use = "text" },
+  { mime = "text/x-markdown", use = "text" },
 
   # Media & Documents
   { mime = "image/*", use = "image" },
@@ -82,5 +85,11 @@ rules = [
 
   # Fallback for all other file formats -> xdg-open
   { mime = "*", use = "fallback" },
+]
+
+[plugin]
+prepend_spotters = [
+  { url = "*", run = "spot-all" },
+  { url = "*/", run = "spot-all" },
 ]
 

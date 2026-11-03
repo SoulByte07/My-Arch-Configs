@@ -66,7 +66,17 @@ hl.config({
 })
 hl.config({
   general = {
-    layout = "master",
+    layout = "scrolling",
+  },
+  scrolling = {
+    column_width = 0.80,
+    direction = "right",
+    fullscreen_on_one_column = true,
+    focus_fit_method = 0,
+    follow_focus = true,
+    wrap_focus = false,
+    wrap_swapcol = false,
+    explicit_column_widths = "0.5,0.8,1.0",
   },
 })
 

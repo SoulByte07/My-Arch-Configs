@@ -41,15 +41,14 @@ if [[ -f /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme ]]; then
     source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 elif [[ -f /usr/share/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme ]]; then
     source /usr/share/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme
-elif [[ -f /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme ]]; then
-     source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 fi
 
 [[ ! -f "$ZDOTDIR/p10k.zsh" ]] || source "$ZDOTDIR/p10k.zsh"
 
-# 5. Background Auto-Compilation (Asynchronous via zsh-defer)
-function _zcompile_async() {
-    local files=(
+# 5. Auto-Compilation for Absolute Speed (Async check + On-Demand command)
+zsh-compile() {
+    local f
+    local -a files=(
         "$ZDOTDIR/.zshrc"
         "$ZDOTDIR/.zshenv"
         "$ZDOTDIR/options.zsh"
@@ -57,15 +56,45 @@ function _zcompile_async() {
         "$ZDOTDIR/functions.zsh"
         "$ZDOTDIR/plugins.zsh"
         "$ZDOTDIR/p10k.zsh"
-        "$ZSH_TOOL_CACHE/fzf.zsh"
-        "$ZSH_TOOL_CACHE/zoxide.zsh"
+        "$ZSH_TOOL_CACHE"/*.zsh(N)
     )
-    
+    for f in "${files[@]}"; do
+        if [[ -f "$f" ]]; then
+            rm -f "${f}.zwc" 2>/dev/null
+            zcompile "$f"
+        fi
+    done
+    for f in "$ZDOTDIR/functions"/*(N); do
+        if [[ -f "$f" ]]; then
+            rm -f "${f}.zwc" 2>/dev/null
+            zcompile -Uz "$f"
+        fi
+    done
+    print -P "%F{green}✓%f Zsh configuration compiled to .zwc bytecode."
+}
+
+function _zcompile_check() {
+    local f
+    local -a files=(
+        "$ZDOTDIR/.zshrc"
+        "$ZDOTDIR/.zshenv"
+        "$ZDOTDIR/options.zsh"
+        "$ZDOTDIR/aliases.zsh"
+        "$ZDOTDIR/functions.zsh"
+        "$ZDOTDIR/plugins.zsh"
+        "$ZDOTDIR/p10k.zsh"
+        "$ZSH_TOOL_CACHE"/*.zsh(N)
+    )
     for f in "${files[@]}"; do
         if [[ -f "$f" && "$f" -nt "${f}.zwc" ]]; then
-            (zcompile "$f") &! 
+            (rm -f "${f}.zwc" 2>/dev/null; zcompile "$f") &!
+        fi
+    done
+    for f in "$ZDOTDIR/functions"/*(N); do
+        if [[ -f "$f" && "$f" -nt "${f}.zwc" ]]; then
+            (rm -f "${f}.zwc" 2>/dev/null; zcompile -Uz "$f") &!
         fi
     done
 }
-zsh-defer _zcompile_async
+zsh-defer _zcompile_check
 

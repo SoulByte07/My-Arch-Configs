@@ -80,7 +80,7 @@ cmd_on() {
     fi
   fi
   echo on > "$STATE_FILE"
-  notify-send -a "HyprSunset" -u low "Hyprsunset: Enabled" "${TARGET_TEMP}K" || true
+  # notify-send -a "HyprSunset" -u low "Hyprsunset: Enabled" "${TARGET_TEMP}K" || true
 }
 
 cmd_off() {
@@ -100,7 +100,7 @@ cmd_off() {
     fi
   fi
   echo off > "$STATE_FILE"
-  notify-send -a "HyprSunset" -u low "Hyprsunset: Disabled" || true
+  # notify-send -a "HyprSunset" -u low "Hyprsunset: Disabled" || true
 }
 
 cmd_toggle() {

@@ -20,7 +20,8 @@ export PATH=$PATH:$HOME/go/bin
 
 # Bun
 # export BUN_INSTALL="$XDG_DATA_HOME/bun"
-export PATH="$CARGO_HOME/bin:$BUN_INSTALL/bin:$PATH"
+[[ -n "$CARGO_HOME" && -d "$CARGO_HOME/bin" ]] && PATH="$CARGO_HOME/bin:$PATH"
+[[ -n "$BUN_INSTALL" && -d "$BUN_INSTALL/bin" ]] && PATH="$BUN_INSTALL/bin:$PATH"
 
 # PNPM
 export PATH="$XDG_DATA_HOME/pnpm/bin:$PATH"
@@ -28,7 +29,15 @@ export PATH="$XDG_DATA_HOME/pnpm/bin:$PATH"
 # User Scripts
 export PATH="$HOME/.local/bin:$PATH"
 
-export MANPAGER='nvim +Man!'
+# Pager
+# export PAGER=/usr/sbin/moor
+# export MANPAGER=/usr/sbin/moor
+# Set moor as the default system and man pager
+export PAGER="/usr/bin/moor"
+export MANPAGER="/usr/bin/moor"
+# export PAGER="moor"
+# export MANPAGER="moor"
+export MOOR="--statusbar=bold --style=catppuccin-mocha"
 
 # VM
 export LIBVIRT_DEFAULT_URI='qemu:///system'
@@ -42,9 +51,6 @@ export DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock
 # export GATEWAY_LISTEN=:4566
 # export LOCALSTACK_DOCKER_FLAGS="-v /run/user/1000/podman/podman.sock:/var/run/docker.sock"
 # export MOUNT_DOCKER_SOCKET=0
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
 
 # --- 3. PATH Optimization ---
 # Keeps your PATH clean and unique

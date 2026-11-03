@@ -1,57 +1,46 @@
--- file: ~/.config/nvim/lua/treesitter.lua
-
+-- lua/plugins/treesitter.lua
 return {
   "nvim-treesitter/nvim-treesitter",
   event = { "BufReadPost", "BufNewFile" },
+  cmd = { "TSUpdate", "TSInstall" },
   build = ":TSUpdate",
   config = function()
-    local ok, configs = pcall(require, "nvim-treesitter.configs")
-    if not ok then
-      return
-    end
-
-    configs.setup({
-      ensure_installed = {
-        "jsdoc", 
-        "bash",
-        "regex",
-        "markdown",
-        "markdown_inline",
-        "go",
-      },
-
-      sync_install = false,
-      auto_install = vim.fn.executable("tree-sitter") == 1,
-      indent = { enable = false },
-      highlight = {
-        enable = true,
-        -- additional_vim_regex_highlighting = { "markdown" },
-        additional_vim_regex_highlighting = false,
-        disable = function(lang, buf)
-          local max_filesize = 100 * 1024 -- 100 KB
-          local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-          if ok and stats and stats.size > max_filesize then
-            return true
-          end
-        end,
-      },
-    })
-
-    -- ... (Keep your existing templ parser config down here) ...
-    local parser_ok, parser_config = pcall(require, "nvim-treesitter.parsers")
-    if not parser_ok then
-      return
-    end
-
-    local treesitter_parser_config = parser_config.get_parser_configs()
-    treesitter_parser_config.templ = {
-      install_info = {
-        url = "https://github.com/vrischmann/tree-sitter-templ.git",
-        files = { "src/parser.c", "src/scanner.c" },
-        -- branch = "master",
-      },
+    local parsers = {
+      "bash",
+      "go",
+      "javascript",
+      "jsdoc",
+      "lua",
+      "markdown",
+      "markdown_inline",
+      "python",
+      "regex",
+      "typescript",
+      "vim",
+      "vimdoc",
     }
 
-    pcall(vim.treesitter.language.register, "templ", "templ")
+    local ok, configs = pcall(require, "nvim-treesitter.configs")
+    if ok then
+      -- Classic / master branch setup
+      configs.setup({
+        ensure_installed = parsers,
+        highlight = { enable = true },
+        indent = { enable = true },
+      })
+    else
+      -- Modern main branch setup (Neovim 0.12+)
+      local ts = require("nvim-treesitter")
+      ts.setup({})
+      pcall(ts.install, parsers)
+
+      -- Enable native Treesitter highlighting for buffers
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("TreesitterAutoStart", { clear = true }),
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
+      })
+    end
   end,
 }

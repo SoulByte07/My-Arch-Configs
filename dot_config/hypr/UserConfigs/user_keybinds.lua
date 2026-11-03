@@ -198,5 +198,29 @@ bind("SUPER SHIFT", "R", exec_cmd("hyprctl reload"), { description = "reload Hyp
 -- Quick lock and suspend
 bind("SUPER ALT", "L", exec_cmd("loginctl lock-session && sleep 2 && systemctl suspend"), { description = "lock and suspend immediately" })
 
+-- ============================================================================
+-- Layout Switching & Scrolling Layout (Niri-style)
+-- ============================================================================
+-- Toggle between Scrolling (Niri) and Master layouts on SUPER+SPACE (removes floating toggle)
+unbind("SUPER", "SPACE")
+bind("SUPER", "SPACE", exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh toggle"), { description = "toggle layout (scrolling / master)" })
+
+-- Niri-style Column & Window controls
+bind("SUPER SHIFT", "H", dispatch("layoutmsg", "move -col"), { description = "move column left (scrolling)" })
+bind("SUPER SHIFT", "L", dispatch("layoutmsg", "move +col"), { description = "move column right (scrolling)" })
+bind("SUPER ALT", "H", dispatch("layoutmsg", "swapcol l"), { description = "swap column left (scrolling)" })
+bind("SUPER ALT", "L", dispatch("layoutmsg", "swapcol r"), { description = "swap column right (scrolling)" })
+
+-- Column width cycling (Niri preset switch)
+unbind("SUPER", "R")
+bind("SUPER", "R", exec_cmd("bash $HOME/.config/hypr/scripts/ScrollCycleColumnWidth.sh"), { description = "cycle column width preset (scrolling)" })
+
+-- Column grouping (consume/expel windows like Niri)
+bind("SUPER", "bracketleft", dispatch("layoutmsg", "consume"), { description = "consume window into column (scrolling)" })
+bind("SUPER", "bracketright", dispatch("layoutmsg", "promote"), { description = "expel window from column (scrolling)" })
+
+-- Center active column in viewport
+bind("SUPER ALT", "C", dispatch("layoutmsg", "center"), { description = "center active column (scrolling)" })
+
 
 

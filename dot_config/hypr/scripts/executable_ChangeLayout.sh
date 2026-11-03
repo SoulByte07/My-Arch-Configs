@@ -10,7 +10,7 @@
 
 notif="${XDG_CONFIG_HOME:-$HOME/.config}/swaync/images/ja.png"
 persist_layout_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/PersistWorkspaceLayout.sh"
-layouts=(master dwindle scrolling monocle)
+layouts=(scrolling master)
 quiet_mode=0
 
 normalize_layout() {
@@ -69,7 +69,7 @@ get_layout() {
   fi
 
   if [[ -z "$layout" ]]; then
-    layout="dwindle"
+    layout="scrolling"
   fi
 
   printf '%s\n' "$layout"

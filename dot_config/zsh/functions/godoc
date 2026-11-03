@@ -1,0 +1,4 @@
+# GO documentation
+godoc() {
+    go doc --src "$@" | moor --lang=go
+}

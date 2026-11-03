@@ -1,0 +1,18 @@
+lfcd() {
+    # Create a temporary file to store the final directory path
+    tmp="$(mktemp)"
+    
+    # Run lf, instructing it to write the last directory to our temp file
+    lf -last-dir-path="$tmp" "$@"
+    
+    # Check if the temporary file was successfully created
+    if [ -f "$tmp" ]; then
+        # Read the directory path
+        dir="$(cat "$tmp")"
+        # Clean up the temporary file immediately
+        rm -f "$tmp"
+        
+        # If it's a valid directory and different from our current one, jump to it
+        [ -d "$dir" ] && [ "$dir" != "$(pwd)" ] && cd "$dir"
+    fi
+}

@@ -36,14 +36,12 @@ alias cz='chezmoi'
 # alias fk='fuck'
 
 # Maintenance
-alias zsh-update-cache='rm -rf "$HOME/.cache/zsh/tools" && exec zsh'
+alias zsh-update-cache='rm -rf "$HOME/.cache/zsh/tools" && zsh-compile && exec zsh'
+alias zc='zsh-compile'
 
 # pacman 
-alias pss='pacman -Ss'
-alias pqs='pacman -Qs'
-alias psi='sudo pacman -S --needed'
-alias psyu='sudo pacman -Syu'
-alias prns='sudo pacman -Rns'
+alias psyu='doas pacman -Syu'
+alias prns='doas pacman -Rns'
 
 # paru 
 alias yss='paru -Ss'
@@ -64,7 +62,7 @@ alias cx='chmod +x'
 alias c='clear'
 
 # compile 
-alias smci='sudo make clean install'
+alias smci='doas make clean install'
 
 # Alias to copy file content to clipboard using wl-copy
 alias cf='wl-copy <'
@@ -96,7 +94,7 @@ alias pd='podman'
 alias pdc='podman-compose'
 
 # Tmux 
-alias t='/home/soul/.config/tmux/scripts/init'
+alias t='~/.config/tmux/scripts/init'
 
 # Distro box
 alias db='distrobox'
@@ -108,8 +106,8 @@ alias ex='exit'
 alias marp-server='CHROME_PATH=/usr/bin/brave-origin-beta CHROME_ARGUMENTS="--headless=old --no-sandbox" marp --server --config-file ~/.config/marp/marp.config.js'
 
 # Game Mode 
-alias game='/home/soul/.config/hypr/scripts/GameMode.sh'
-alias gamemini='/home/soul/.config/hypr/scripts/GameMode-Mini.sh'
+alias game='~/.config/hypr/scripts/GameMode.sh'
+alias gamemini='~/.config/hypr/scripts/GameMode-Mini.sh'
 
 # Cloud
 # alias podsock='systemctl --user start podman.socket'

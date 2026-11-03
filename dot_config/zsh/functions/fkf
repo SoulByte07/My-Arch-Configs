@@ -1,0 +1,3 @@
+fkf() {
+    flatpak remote-ls flathub --app --columns=application | fzf --multi --preview 'flatpak remote-info flathub {1}' --preview-window=down:75% | xargs -ro flatpak install -y
+}

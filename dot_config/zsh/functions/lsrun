@@ -1,0 +1,9 @@
+lsrun() {
+    local token
+    token=$(<~/.ssh/LocalStack/licence-key)
+
+    docker run --rm -it \
+        -p 4566:4566 \
+        -e LOCALSTACK_AUTH_TOKEN="$token" \
+        localstack/localstack
+}

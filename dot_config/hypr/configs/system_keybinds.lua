@@ -494,7 +494,8 @@ bind(
 -- )
 bind("SUPER SHIFT", "F", dispatch("fullscreen", ""), { description = "fullscreen" })
 bind("SUPER", "F", dispatch("fullscreen", "1"), { description = "maximize window" })
-bind("SUPER", "SPACE", dispatch("togglefloating", ""), { description = "Float current window" })
+-- bind("SUPER", "SPACE", dispatch("togglefloating", ""), { description = "Float current window" })
+bind("SUPER", "SPACE", exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh toggle"), { description = "toggle layout (scrolling / master)" })
 -- bind(
 --   "SUPER ALT",
 --   "SPACE",
@@ -541,8 +542,8 @@ bind(
   { description = "zoom out" }
 )
 bind("SUPER CTRL", "B", exec_cmd("pkill -SIGUSR1 waybar"), { description = "toggle waybar on/off" })
-bind("SUPER CTRL ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarStyles.sh"), { description = "waybar styles menu" })
-bind("SUPER ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarLayout.sh"), { description = "waybar layout menu" })
+bind("SUPER ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarStyles.sh"), { description = "waybar styles menu" })
+bind("SUPER CTRL ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarLayout.sh"), { description = "waybar layout menu" })
 -- bind(
 --   "SUPER",
 --   "N",

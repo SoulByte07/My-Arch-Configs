@@ -46,8 +46,14 @@ rofi.target = '~/.config/rofi/wallust/colors-rofi.rasi'
 waybar.template = 'colors-waybar.css'
 waybar.target = '~/.config/waybar/wallust/colors-waybar.css'
 
+mangobar.template = 'colors-waybar.css'
+mangobar.target = '~/.config/mango/mangobar/wallust/colors-waybar.css'
+
 dunst.template = 'dunstrc.conf'
 dunst.target = '~/.config/dunst/dunstrc.d/dunstrc.conf'
+
+mango.template = 'colors-mango.conf'
+mango.target = '~/.config/mango/config/colors.conf'
 
 # kitty.template = 'colors-kitty.conf'
 # kitty.target = '~/.config/kitty/kitty-themes/01-Wallust.conf'

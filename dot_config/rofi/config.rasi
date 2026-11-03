@@ -71,4 +71,4 @@ configuration {
 @theme "~/.config/rofi/themes/KooL_style-13-Vertical.rasi"
 @theme "~/.config/rofi/themes/KooL_style-12-TOP-Docu.rasi"
 @theme "~/.config/rofi/themes/KooL_style-14.rasi"
-@theme "~/.config/rofi/themes/KooL_Catppuccin_mocha.rasi"
+@theme "~/.config/mango/rofi/themes/rounded-nord-dark.rasi"

@@ -1,128 +1,155 @@
-
 {
-"$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-"logo": {
-"padding": {
-"top": 1
-}
-},
-"display": {
-"separator": " 󰑃  "
-},
-"modules": [
-    "break",
-    {
-    "type": "os",
-    "key": " DISTRO",
-    "keyColor": "yellow"
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "~/.config/fastfetch/images/fastfetch-anime-lady.png",
+        "type": "sixel",
+        "height": 23,
+        "width": 29,
+        "preserveAspectRatio": true,
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 3
+        }
     },
-    {
-    "type": "kernel",
-    "key": "│ ├",
-    "keyColor": "yellow"
+    "display": {
+        "separator": " ",
+        "color": {
+            "keys": "cyan",
+            "title": "blue"
+        },
+        "percent": {
+            "type": ["num"]
+        },
+        "bar": {
+            "char": {
+                "elapsed": "",
+                "total": ""
+            },
+            "border": {
+                "left": "[",
+                "leftElapsed": "[",
+                "right": "]",
+                "rightElapsed": "]"
+            },
+            "width": 24
+        },
+        "constants": [
+            "──────────────────────────────────────────────────────────────────────"
+        ]
     },
-    {
-    "type": "packages",
-    "key": "│ ├󰏖",
-    "keyColor": "yellow"
-    },
-    {
-    "type": "shell",
-    "key": "│ └",
-    "keyColor": "yellow"
-    },
-    {
-    "type": "wm",
-    "key": " DE/WM",
-    "keyColor": "blue"
-    },
-    {
-    "type": "wmtheme",
-    "key": "│ ├󰉼",
-    "keyColor": "blue"
-    },
-    {
-    "type": "icons",
-    "key": "│ ├󰀻",
-    "keyColor": "blue"
-    },
-    {
-        "type": "cursor",
-        "key": "│ ├",
-        "keyColor": "blue",
-    },
-    {
-        "type": "terminalfont",
-        "key": "│ ├",
-        "keyColor": "blue",
-    },
-    {
-    "type": "terminal",
-    "key": "│ └",
-    "keyColor": "blue"
-    },
-    {
-    "type": "host",
-    "key": "󰌢 SYSTEM",
-    "keyColor": "green"
-    },
-    {
-    "type": "cpu",
-    "key": "│ ├󰻠",
-    "keyColor": "green"
-    },
-    {
-    "type": "gpu",
-    "key": "│ ├󰻑",
-    "format": "{2}",
-    "keyColor": "green"
-    },
-    {
-            "type": "display",
-    "key": "│ ├󰍹",
-    "keyColor": "green",
-    "compactType": "original-with-refresh-rate"
-    },
-    {
-    "type": "memory",
-    "key": "│ ├󰾆",
-    "keyColor": "green"
-    },
-    {
-    "type": "swap",
-    "key": "│ ├󰓡",
-    "keyColor": "green"
-    },
-    {
-    "type": "uptime",
-    "key": "│ ├󰅐",
-    "keyColor": "green"
-    },
-    {
-    "type": "display",
-    "key": "│ └󰍹",
-    "keyColor": "green"
-    },
-    {
-    "type": "sound",
-    "key": " AUDIO",
-    "format": "{2}",
-    "keyColor": "magenta"
-    },
-    {
-    "type": "player",
-    "key": "│ ├󰥠",
-    "keyColor": "magenta"
-    },
-    {
-    "type": "media",
-    "key": "│ └󰝚",
-    "keyColor": "magenta"
-    },
-    {
-    "type": "custom",
-    "format": "\u001b[90m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  \u001b[37m  \u001b[38m  \u001b[39m  \u001b[39m    \u001b[38m  \u001b[37m  \u001b[36m  \u001b[35m  \u001b[34m  \u001b[33m  \u001b[32m  \u001b[31m  \u001b[90m "
-    },
-    "break",
+    "modules": [
+        "break",
+        {
+            "type": "title",
+            "format": "  {#1}{#34}󰣇 {#36}{user-name}{#37}@{#34}{host-name}{#}"
+        },
+        {
+            "type": "custom",
+            "format": "  {#90}┌{$1}┐{#}"
+        },
+        {
+            "type": "os",
+            "key": "  {#90}│{#} {#36}󰣇 OS         {#90}│{#}",
+            "format": "{pretty-name} {arch}"
+        },
+        {
+            "type": "kernel",
+            "key": "  {#90}│{#} {#34} Kernel     {#90}│{#}",
+            "format": "{sysname} {release}"
+        },
+        {
+            "type": "uptime",
+            "key": "  {#90}│{#} {#35}󰅐 Uptime     {#90}│{#}",
+            "format": "{?days}{days}d {?}{?hours}{hours}h {?}{minutes}m"
+        },
+        {
+            "type": "packages",
+            "key": "  {#90}│{#} {#33}󰏖 Packages   {#90}│{#}",
+            "format": "{pacman} ({#33}󰮯{#} pacman), {flatpak-all} (󰏖 flatpak)"
+        },
+        {
+            "type": "custom",
+            "format": "  {#90}├{$1}┤{#}"
+        },
+        {
+            "type": "wm",
+            "key": "  {#90}│{#} {#32} WM         {#90}│{#}",
+            "format": "{pretty-name} ({protocol-name})"
+        },
+        {
+            "type": "command",
+            "key": "  {#90}│{#} {#36} Terminal   {#90}│{#}",
+            "text": "echo \"foot $(foot --version 2>&1 | head -n1 | awk '{print $3}')\""
+        },
+        {
+            "type": "command",
+            "key": "  {#90}│{#} {#35}󱂬 Multiplexer{#90}│{#}",
+            "text": "echo tmux $(tmux -V 2>/dev/null | cut -d' ' -f2)"
+        },
+        {
+            "type": "shell",
+            "key": "  {#90}│{#} {#34} Shell      {#90}│{#}",
+            "format": "{pretty-name} {version}"
+        },
+        {
+            "type": "custom",
+            "format": "  {#90}├{$1}┤{#}"
+        },
+        {
+            "type": "host",
+            "key": "  {#90}│{#} {#35}󰌢 Host       {#90}│{#}",
+            "format": "{version} ({name})"
+        },
+        {
+            "type": "cpu",
+            "key": "  {#90}│{#} {#31}󰻠 CPU        {#90}│{#}",
+            "format": "{name} ({cores-logical}) @ {freq-max}"
+        },
+        {
+            "type": "gpu",
+            "key": "  {#90}│{#} {#33}󰍛 GPU        {#90}│{#}",
+            "format": "{name}"
+        },
+        {
+            "type": "custom",
+            "format": "  {#90}├{$1}┤{#}"
+        },
+        {
+            "type": "memory",
+            "key": "  {#90}│{#} {#32}󰾆 Memory     {#90}│{#}",
+            "format": "{used} / {total} ({percentage})",
+            "percent": {
+                "type": ["num"]
+            }
+        },
+        {
+            "type": "memory",
+            "key": "  {#90}│{#}              {#90}│{#}",
+            "format": "",
+            "percent": {
+                "type": ["bar", "hide-others"]
+            }
+        },
+        {
+            "type": "command",
+            "key": "  {#90}│{#} {#36}󰋊 Disk       {#90}│{#}",
+            "text": "python3 -c 'import os; st=os.statvfs(\"/\"); used=(st.f_blocks-st.f_bfree)*st.f_frsize; total=st.f_blocks*st.f_frsize; pct=(used/total)*100; steps=[chr(0xf0ac0+i) for i in range(9)]; icon=steps[min(8,max(0,int((pct/100.0)*8+0.5)))]; print(f\"\\033[33m{icon}\\033[0m {used/(1024**3):.2f} GiB / {total/(1024**3):.2f} GiB ({int(pct+0.5)}%) - btrfs\")'"
+        },
+        {
+            "type": "command",
+            "key": "  {#90}│{#} {#34}󱊢 Battery    {#90}│{#}",
+            "text": "python3 -c 'en=int(open(\"/sys/class/power_supply/BAT0/energy_now\").read().strip()); pw=int(open(\"/sys/class/power_supply/BAT0/power_now\").read().strip()); cap=int(open(\"/sys/class/power_supply/BAT0/capacity\").read().strip()); st=open(\"/sys/class/power_supply/BAT0/status\").read().strip(); steps=[chr(0xf0ac0+i) for i in range(9)]; icon=steps[min(8,max(0,int((cap/100.0)*8+0.5)))]; t=f\" | [ {int(en/pw)}h {int(((en/pw)-int(en/pw))*60)}m left ]\" if pw>0 and st.lower()==\"discharging\" else \"\"; print(f\"\\033[33m{icon}\\033[0m {cap}%{t}\")'"
+        },
+        {
+            "type": "custom",
+            "format": "  {#90}└{$1}┘{#}"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "    \u001b[31m󰊠  \u001b[32m󰊠  \u001b[33m󰊠  \u001b[34m󰊠  \u001b[35m󰊠  \u001b[36m󰊠  \u001b[37m󰊠  \u001b[90m󰊠"
+        },
+        "break"
     ]
 }
