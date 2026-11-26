@@ -1,0 +1,188 @@
+[global]
+    ### Display ###
+
+    # Display notifications on monitor with mouse focus
+    follow = mouse
+    # Maximum number of notifications shown at once; 0 means unlimited.
+    notification_limit = 20
+    # Automatically detect the display scale; 0 enables auto-detection.
+    scale = 0
+
+    # New Geometry replacements
+    width = 440
+    height = (0, 600)
+    origin = top-right
+    offset = (16, 52)
+    
+    # Show number of hidden notifications
+    indicate_hidden = yes
+    # Shrink window if smaller than width
+    shrink = no
+    # Set transparency of notifications
+    transparency = 8
+    # Height of separators
+    separator_height = 1
+    separator_color = frame
+    # Text and separator padding
+    padding = 14
+    # Horizontal padding
+    horizontal_padding = 14
+    # Padding between text and icon
+    text_icon_padding = 0
+    # Width of frame around window
+    frame_width = 1
+    # Color of frame around window
+    frame_color = "#cba6f7"
+    # Gap between notifications; 0 keeps the separator style.
+    gap_size = 0
+
+    ### Progress bar ###
+
+    progress_bar = true
+    progress_bar_height = 10
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 8
+    progress_bar_corners = all
+
+    # Round icon images.
+    icon_corner_radius = 8
+    icon_corners = all
+    # Sort messages by urgency
+    sort = yes
+    # Idle seconds
+    idle_threshold = 0
+
+    ### Text ###
+    
+    # Set font of notifications
+    font = Fira Code 13
+    # Spacing between lines (Fixed hyphen to underscore)
+    line_height = 2
+    # Markup parsing
+    markup = full
+    # Message format
+    format = "<b>%a</b>\n%s\n<span foreground='#cdd6f4'>%b</span>"
+    # Align message text horizontally
+    alignment = left
+    # Align message text vertically
+    vertical_alignment = center
+    # Show age of message if message is older than x seconds
+    show_age_threshold = -1
+    # Split notifications into multiple lines
+    word_wrap = yes
+    # If message too long, add ellipsize to...
+    ellipsize = middle
+    # Ignore newlines in notifications
+    ignore_newline = no
+    # Stack duplicate notifications
+    stack_duplicates = true
+    # Hide number of duplicate notifications
+    hide_duplicate_count = true
+    # Show indicators for urls and actions
+    show_indicators = no
+    # Use POSIX regular expressions for filtering rules
+    enable_posix_regex = false
+
+    ### Icons ###
+    
+    # Keep notification content readable while allowing applications to provide icons.
+    enable_recursive_icon_lookup = true
+    icon_theme = Adwaita
+    icon_path = /usr/share/icons/gnome/16x16/status/:/usr/share/icons/gnome/16x16/devices/
+    icon_position = left
+    min_icon_size = 64
+    max_icon_size = 64
+
+    ### History ###
+    
+    # Keep notifications opened from history sticky
+    sticky_history = yes
+    # Length of history
+    history_length = 20
+    
+    ### Misc ###
+    
+    # Dmenu path
+    dmenu = /usr/bin/dmenu -p dunst:
+    # Browser
+    browser = /usr/bin/firefox -new-tab
+    # Always run scripts
+    always_run_script = true
+    # Play a short sound for every notification. Urgency sections override this
+    # with a different sound for critical notifications.
+    script = /bin/sh /home/soul/.config/dunst/notification-sound.sh normal
+    # Title of notification
+    title = Dunst
+    # Notification class
+    class = Dunst
+    # Corner radius of dunst
+    corner_radius = 14
+    # Round all corners of the notification window
+    corners = all
+    # Ignore dbus closeNotification message
+    ignore_dbusclose = false
+
+    ### Wayland ###
+
+    # These settings have no effect when using X11.
+    force_xwayland = false
+
+    ### Legacy ###
+
+    # Use Xinerama instead of RandR for older NVIDIA drivers.
+    force_xinerama = false
+
+    ### Mouse ###
+
+    # Left click
+    mouse_left_click = close_current
+    # Middle click
+    mouse_middle_click = do_action
+    # Right click
+    mouse_right_click = do_action
+
+    ### Shortcuts (Moved from deprecated section) ###
+    
+    # Close one notification
+    close = ctrl+space
+    # Close all notifications
+    close_all = ctrl+shift+space
+    # Default timeout in seconds; urgency sections below may override it.
+    timeout = 5
+
+[urgency_low]
+    # Low urgency notifications
+    background = "#181825"
+    foreground = "#a6adc8"
+    frame_color = "#74c7ec"
+    script = /bin/sh /home/soul/.config/dunst/notification-sound.sh normal
+    timeout = 5
+    default_icon = dialog-information
+[urgency_normal]
+    # Normal urgency notifications
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    frame_color = "#cba6f7"
+    script = /bin/sh /home/soul/.config/dunst/notification-sound.sh normal
+    timeout = 5
+    default_icon = dialog-information
+    override_pause_level = 30
+[urgency_critical]
+    # High urgency notifications
+    background = "#1e1e2e"
+    foreground = "#f5e0e6"
+    frame_color = "#f38ba8"
+    script = /bin/sh /home/soul/.config/dunst/notification-sound.sh critical
+    timeout = 8
+    default_icon = dialog-warning
+    override_pause_level = 60
+
+[experimental]
+    # Calculate DPI separately for each monitor.
+    per_monitor_dpi = false
+    # Pause timeouts while the pointer is over a notification (Wayland only).
+    pause_on_mouse_over = false
+    # Use PCRE regular expressions for filtering rules.
+    enable_pcre_regex = false

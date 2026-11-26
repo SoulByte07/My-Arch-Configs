@@ -43,7 +43,7 @@ return {
             maxcount = 999,
             timeout = 500,
             icon = "",
-            color = { bg = ctp_colors.blue, fg = ctp_colors.mantle, gui = "bold" },
+            color = { bg = ctp_colors.surface0, fg = ctp_colors.blue },
             separator = { left = "", right = "" },
           },
           {

@@ -1,0 +1,13 @@
+# Input: systemctl --user start cliphist-image.service
+# Expected Output: Background process listening for copied images
+
+[Unit]
+Description=Clipboard image history manager
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --type image --watch cliphist store
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

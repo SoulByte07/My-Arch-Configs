@@ -1,0 +1,14 @@
+[Unit]
+Description=Trigger Hyprsunset Nightlight ON (18:00)
+Documentation=man:systemd.timer(5)
+
+[Timer]
+# Fire daily at 18:00 (6:00 PM)
+OnCalendar=18:00
+# Run immediately if the system was suspended/powered down during the scheduled time
+Persistent=true
+# Explicitly target the matching template service instance
+Unit=nightlight@on.service
+
+[Install]
+WantedBy=timers.target

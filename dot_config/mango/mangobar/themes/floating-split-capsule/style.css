@@ -1,0 +1,142 @@
+/* ----------- 💫 Floating Split Capsule Theme (Mangobar) 💫 -------- */
+/* ( workspace )=======( right module ) layout              */
+@import "~/.config/mango/wallust/colors-waybar.css";
+
+/* Base font & default module container styling (Exact match to floating-capsule) */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    font-weight: bold;
+    color: @foreground;
+    background-color: transparent;
+    padding: 0px 0px;
+    margin: 0px 0px;
+    border-radius: 25px;
+}
+
+/* Connecting Middle Bar Island (slightly less height than wing capsules) */
+#bar {
+    background-color: @background;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 14px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 6px;
+    padding-right: 12px;
+    box-shadow: none;
+}
+#bar.sel {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 14px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    box-shadow: none;
+}
+
+/* ==================== Left Wing: Workspaces Capsule (taller) ==================== */
+#tags {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 25px;
+    padding: 2px 2px;
+    margin: 0px 0px 0px 2px;
+}
+
+/* Tag buttons inside the capsule (Pacman, Ghost, Food) */
+#tags.active {
+    background-color: transparent;
+    color: #FFFF00; /* Vibrant Yellow */
+    padding: 0px 8px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.occupied {
+    background-color: transparent;
+    color: #cba6f7; /* Soft lighter lavender / mauve */
+    padding: 0px 8px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.empty {
+    background-color: transparent;
+    color: #eba0ac; /* Deep light blue / indigo-violet */
+    padding: 0px 8px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.urgent {
+    background-color: #fb4934;
+    color: #11111b;
+    border-radius: 12px;
+    padding: 8px 8px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags:hover {
+    color: @color12;
+}
+
+/* Clock */
+#clock {
+    color: #bac2de; /* Vibrant Mauve / Magenta-Violet */
+    background-color: transparent;
+    padding: 0px 8px;
+    margin: 0px 6px;
+}
+#title {
+    color: @foreground;
+    padding: 0px 14px;
+    margin: 0px 14px;
+}
+
+/* ==================== Right Wing: Modules Capsule (taller) ==================== */
+#modules-right {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.5px;
+    border-radius: 25px;
+    padding: 0px 0px;
+    margin: 0px 2px 0px 4px;
+}
+
+/* Layout */
+#layout {
+    color: #a6e3a1; /* Vibrant Green / Accent */
+    background-color: transparent;
+    padding: 0px 8px;
+    margin: 0px 6px;
+    min-width: 30px;
+}
+
+/* Custom Modules inside the capsule */
+#custom-hypridle {
+    color: #94e2d5; /* Light soft teal / cyan */
+    background-color: transparent;
+    padding: 0px 8px;
+    margin: 0px 6px;
+}
+#custom-menu {
+    color: #89b4fa; /* Blue / Indigo-Violet */
+    background-color: transparent;
+    padding: 0px 8px;
+    margin: 0px 6px;
+}
+
+/* Context Menu */
+menu {
+    background-color: @background;
+    border-color: @color13;
+    border-radius: 10px;
+    font-size: 13px;
+}
+menuitem {
+    color: @foreground;
+}
+menuitem:hover {
+    color: @background;
+    background-color: @color12;
+}

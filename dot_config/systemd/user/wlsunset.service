@@ -1,0 +1,15 @@
+# Input: systemctl --user start wlsunset.service
+# Expected Output: Blue light filter applied based on local sunset times
+
+[Unit]
+Description=Day/night gamma adjustments for Wayland
+PartOf=graphical-session.target
+
+[Service]
+# Coordinates set for 16.5 N, 80.6 E
+# ExecStart=/usr/bin/wlsunset -l 16.5 -L 80.6
+ExecStart=/bin/wlsunset -l 16.5 -L 80.6 -t 3500 -T 6000 -g 1.0
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

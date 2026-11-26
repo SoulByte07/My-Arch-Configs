@@ -1,9 +1,19 @@
-*.zcompdump
-.zcompdump*
+# Specific secret key
 .config/chezmoi/key.txt
-**/Cache/**
-**/GPUCache/**
+
+# Auto-installed plugin folders & nested Git repos
+.config/tmux/plugins/**
+**/.git/**
+
+# Large third-party script triggering secret scanner
+.config/hypr/scripts/dots-tui-ubuntu-2404
+
+# Zsh cache & compiled files
+**/*.zwc
+**/.zcompdump*
+
+# Logs, dependencies, and secrets in any folder
 **/*.log
 **/node_modules/**
-**/.env
-dot_config/tmux/sessions/**
+**/.env*
+**/service.json

@@ -1,5 +1,5 @@
 [Unit]
-Description=RClone Mount Service Encrypted Google drive (Optimized)
+Description=RClone Mount Service Google drive (Optimized)
 After=network-online.target
 Wants=network-online.target
 
@@ -21,7 +21,7 @@ ExecStart=/bin/rclone mount GoogleDrive:  /home/soul/02_Resources/01_Mounts/Goog
 
 
 # Clean shutdown and unmount
-ExecStop=/bin/fusermount -uz /home/soul/02_Resources/01_Mounts/EncryptGoogleDrive
+ExecStop=/bin/fusermount -uz /home/soul/02_Resources/01_Mounts/GoogleDrive
 Restart=on-failure
 RestartSec=10
 

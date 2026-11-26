@@ -1,0 +1,57 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
+  "agents": {
+    "build": {
+      "description": "Fast execution agent powered by Flint 40B",
+      "model": "openrouter/recursive/flint-v1.0:free"
+    },
+    "plan": {
+      "description": "High-accuracy architect agent powered by Nemotron 3 Ultra",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    }
+  },
+  "providers": {
+    "ollama": {
+      "package": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "models": {}
+    },
+    "nvidia": {
+      "models": {
+        "moonshotai/kimi-k3.1-pro": {
+          "name": "Kimi K3.1 Pro",
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          }
+        }
+      }
+    }
+  },
+  "experimental": {
+    "policies": [
+      { "action": "tool.use", "resource": "write", "effect": "deny" },
+      { "action": "tool.use", "resource": "edit", "effect": "deny" },
+    ]
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "*", "resource": "**/.env", "effect": "deny" },
+    { "action": "*", "resource": "**/.env/**", "effect": "deny" },
+    { "action": "*", "resource": "**/.env.local", "effect": "deny" },
+    { "action": "*", "resource": "**/.env.local/**", "effect": "deny" },
+    { "action": "*", "resource": "**/*.decrypted/**", "effect": "deny" },
+    { "action": "*", "resource": "**/.git/**", "effect": "deny" },
+    { "action": "*", "resource": "**/.terraform/**", "effect": "deny" },
+    { "action": "*", "resource": "**/logs/*.log", "effect": "deny" },
+    { "action": "*", "resource": "**/node_modules/**", "effect": "deny" },
+    { "action": "*", "resource": "*.tfstate*", "effect": "deny" },
+    { "action": "*", "resource": "*.tfvars", "effect": "deny" },
+    { "action": "*", "resource": "*.tfvars.json", "effect": "deny" },
+    { "action": "bash", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "write", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}

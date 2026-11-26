@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+name=$(basename "$PWD")
+exec tmux new-session -s "$name" -c "$PWD" \; \
+  kill-window -a \; \
+  rename-window -t "1" "" \; \
+  new-window -c "$PWD" -n "󰚩" \; \
+  new-window -c "$PWD" -n "" \; \
+  new-window -c "$PWD" -n "" \; \
+  new-window -c "$PWD" -n "󰮯" \; \
+  select-window -t "2"

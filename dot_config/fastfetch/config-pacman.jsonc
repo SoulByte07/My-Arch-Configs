@@ -1,0 +1,189 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "\u001b[33m    ▄███████▄  \u001b[31m   ▄██████▄    \u001b[0m\n\u001b[33m  ▄█████████▀▀ \u001b[31m ▄███▀████▀█▄  \u001b[0m\n\u001b[33m ████████▀     \u001b[31m ████▄▄███▄▄█  \u001b[0m\n\u001b[33m ████████▄     \u001b[31m ████████████  \u001b[0m\n\u001b[33m  ▀█████████▄▄ \u001b[31m ██▀██▀▀██▀██  \u001b[0m\n\u001b[33m    ▀███████▀  \u001b[31m ▀   ▀  ▀   ▀  \u001b[0m",
+        "type": "data",
+        "height": 6,
+        "padding": {
+            "right": 2,
+            "top": 1
+        }
+    },
+    "display": {
+        "separator": " -> ",
+        "constants": [
+            "────────────────────────────────"
+        ]
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "┌{$1}{$1}┐",
+            "outputColor": "90"
+        },
+        {
+            "type": "title",
+            "keyWidth": 10,
+            "format": "         {6}{7}{8}"
+        },
+        {
+            "type": "custom",
+            "format": "└{$1}{$1}┘",
+            "outputColor": "90"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;250;179;135m── Hardware ──\u001b[0m"
+        },
+        {
+            "type": "host",
+            "key": "│ 󰌢",
+            "keyColor": "216"
+        },
+        {
+            "type": "cpu",
+            "key": "│ ├󰻠",
+            "keyColor": "216"
+        },
+        {
+            "type": "gpu",
+            "key": "│ ├󰍛",
+            "keyColor": "216",
+            "format": "{2}"
+        },
+        {
+            "type": "memory",
+            "key": "│ ├󰾆",
+            "keyColor": "216"
+        },
+        {
+            "type": "disk",
+            "key": "│ └",
+            "keyColor": "216",
+            "folders": "/"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;203;166;247m── Desktop ──\u001b[0m"
+        },
+        {
+            "type": "de",
+            "key": "│ ",
+            "keyColor": "183"
+        },
+        {
+            "type": "wm",
+            "key": "│ ├󰧨",
+            "keyColor": "183"
+        },
+        {
+            "type": "wmtheme",
+            "key": "│ ├󰉼",
+            "keyColor": "183"
+        },
+        {
+            "type": "icons",
+            "key": "│ ├󰀻",
+            "keyColor": "183"
+        },
+        {
+            "type": "display",
+            "key": "│ └󰍹",
+            "keyColor": "183",
+            "compactType": "original-with-refresh-rate"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;166;227;161m── Terminal ──\u001b[0m"
+        },
+        {
+            "type": "shell",
+            "key": "│ ",
+            "keyColor": "157"
+        },
+        {
+            "type": "terminal",
+            "key": "│ ├",
+            "keyColor": "157"
+        },
+        {
+            "type": "terminalfont",
+            "key": "│ ├",
+            "keyColor": "157"
+        },
+        {
+            "type": "packages",
+            "key": "│ └󰏖",
+            "keyColor": "157"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;137;180;250m── Dev ──\u001b[0m"
+        },
+        {
+            "type": "localip",
+            "key": "│ ├󰩟",
+            "keyColor": "111",
+            "compact": true
+        },
+        {
+            "type": "publicip",
+            "key": "│ └󰩠",
+            "keyColor": "111"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;249;226;175m── Uptime ──\u001b[0m"
+        },
+        {
+            "type": "uptime",
+            "key": "│ 󰅐",
+            "keyColor": "229"
+        },
+        {
+            "type": "media",
+            "key": "│ ├󰝚",
+            "keyColor": "229"
+        },
+        {
+            "type": "player",
+            "key": "│ ├󰥠",
+            "keyColor": "229"
+        },
+        {
+            "type": "sound",
+            "key": "│ └",
+            "keyColor": "229"
+        },
+        {
+            "type": "custom",
+            "format": "   ••••••••••••"
+        },
+        {
+            "type": "custom",
+            "format": "  \u001b[38;2;243;139;168m── Colors ──\u001b[0m"
+        },
+        "colors",
+        "break"
+    ]
+}

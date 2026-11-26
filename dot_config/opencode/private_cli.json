@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "catppuccin"
+  },
+  "diffs": {
+    "wrap": "word",
+    "view": "split",
+    "tree": true,
+    "single": true
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "hide",
+    "new_location": "launch",
+    "permissions": "prompt",
+    "verbosity": "medium"
+  },
+  "animations": true,
+  "tabs": {
+    "mode": "off",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "leader": {
+    "timeout": 2000
+  },
+  "terminal": {
+    "copy": "select",
+    "title": false
+  },
+  "mouse": true,
+  "prompt": {
+    "paste": "compact"
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.9999999999999999
+  },
+  "debug": {
+    "devtools": false
+  }
+}

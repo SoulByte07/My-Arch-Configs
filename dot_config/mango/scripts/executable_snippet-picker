@@ -1,0 +1,4 @@
+#!/bin/bash
+SNIPPETS_DIR=~/.local/share/snippets
+REL=$(find "$SNIPPETS_DIR" -type f ! -name "*.*" | sed "s|$SNIPPETS_DIR/||" | rofi -dmenu -i -p "Snippet")
+[ -n "$REL" ] && cat "$SNIPPETS_DIR/$REL" | wl-copy

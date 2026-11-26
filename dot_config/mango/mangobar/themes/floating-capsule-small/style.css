@@ -1,0 +1,138 @@
+/* ----------- 💫 Centered Floating Capsule Theme (Mangobar) 💫 -------- */
+@import "~/.config/mango/wallust/colors-waybar.css";
+
+/* Base font & default module container styling (Exact match to classic) */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: bold;
+    color: @foreground;
+    background-color: transparent;
+    padding: 0px 0px;
+    margin: 0px 0px;
+    border-radius: 25px;
+}
+
+/* Outer Centered Floating Capsule Island */
+#bar {
+    background-color: @background;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 25px;
+    margin-top: 0.5px;
+    margin-bottom: 1px;
+    padding-left: 4px;
+    padding-right: 8px;
+    box-shadow: none;
+}
+#bar.sel {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 25px;
+    margin-top: 0.5px;
+    margin-bottom: 1px;
+    box-shadow: none;
+}
+
+/* ==================== Left Zone: Workspaces Bubble ( workspace ) ==================== */
+#tags {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.0px;
+    border-radius: 25px;
+    padding: 0px 2px;
+    margin: 0px 0px 0px 2px;
+}
+
+/* Tag buttons inside the capsule (Pacman, Ghost, Food) */
+#tags.active {
+    background-color: transparent;
+    color: #FFFF00; /* Vibrant Mauve / Magenta-Violet */
+    padding: 0px 6px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.occupied {
+    background-color: transparent;
+    color: #cba6f7; /* Soft lighter lavender / mauve */
+    padding: 0px 6px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.empty {
+    background-color: transparent;
+    color: #eba0ac; /* Deep light blue / indigo-violet */
+    padding: 0px 6px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags.urgent {
+    background-color: #fb4934;
+    color: #11111b;
+    border-radius: 12px;
+    padding: 8px 6px;
+    margin: 0px 0px;
+    min-width: 0px;
+}
+#tags:hover {
+    color: @color12;
+}
+
+/* Clock & Title */
+#clock {
+    color: #bac2de; /* Vibrant Mauve / Magenta-Violet */
+}
+#title {
+    color: @foreground;
+    padding: 0px 14px;
+    margin: 0px 14px;
+}
+
+/* ==================== Right Zone: Modules Bubble ( layout hypridle menu ) ==================== */
+#modules-right {
+    background-color: #1e1e2e;
+    border-color: @color13;
+    border-width: 1.0px 3.5px;
+    border-radius: 25px;
+    padding: 0px 0px;
+    margin: 0px 0px 0px 4px;
+}
+
+/* Layout */
+#layout {
+    color: #a6e3a1; /* Vibrant Mauve / Accent */
+    background-color: transparent;
+    padding: 0px 6px;
+    margin: 0px 4px;
+    min-width: 30px;
+}
+
+/* Custom Modules inside the capsule */
+#custom-hypridle {
+    color: #94e2d5; /* Light soft lavender / mauve */
+    background-color: transparent;
+    padding: 0px 6px;
+    margin: 0px 4px;
+}
+#custom-menu {
+    color: #89b4fa; /* Blue / Indigo-Violet */
+    background-color: transparent;
+    padding: 0px 6px;
+    margin: 0px 4px;
+}
+
+/* Context Menu */
+menu {
+    background-color: @background;
+    border-color: @color13;
+    border-radius: 10px;
+    font-size: 13px;
+}
+menuitem {
+    color: @foreground;
+}
+menuitem:hover {
+    color: @background;
+    background-color: @color12;
+}

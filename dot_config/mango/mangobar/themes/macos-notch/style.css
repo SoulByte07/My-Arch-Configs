@@ -1,0 +1,136 @@
+/* ----------- 💫 macOS Notch Theme (Mangobar) 💫 -------- */
+/* Silhouette & Geometry: 32px tall, top-center, water-dropper notch */
+/* Color Palette: */
+/* Notch drawn by C code: cairo_water_dropper_path with flare=18, r=18 */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: bold;
+    color: #e4e4e7;
+    background-color: transparent;
+    padding: 0px 0px;
+    margin: 0px 0px;
+    border-radius: 0px;
+}
+
+/* ==================== Main Bar: Notch Shape (C code draws it) ==================== */
+/* Provide background color for C code to read via st_bar->bg */
+/* No border-radius, no box-shadow - C code handles shape and shadow */
+#bar {
+    background-color: #18181b;  /* Matte near-black notch surface */
+    border-radius: 0px;         /* C code draws water-dropper shape */
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0px;          /* C code handles inner padding */
+    padding-right: 0px;
+    box-shadow: none;           /* C code draws drop shadow */
+}
+#bar.sel {
+    background-color: #1e1e2e;
+    border-radius: 0px;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    box-shadow: none;
+}
+
+/* ==================== Workspaces (Left Block in Center Zone) ==================== */
+/* No background - notch background drawn by C code as single shape */
+/* min-width ensures clock stays visually centered */
+#tags {
+    background-color: transparent;  /* Notch bg drawn by C */
+    border-radius: 0px;
+    padding: 0px 0px;
+    margin: 0px 0px 0px 0px;
+    min-width: 160px;  /* Tightened for ~30% width reduction */
+}
+
+/* Tag buttons inside - Pacman styling preserved from floating-capsule-small */
+#tags.active {
+    background-color: transparent;
+    color: #FFFF00; /* Brighter neutral gray for active */
+    padding: 0px 5px;
+    margin: 0px 1px;
+    min-width: 22px;
+}
+#tags.occupied {
+    background-color: transparent;
+    color: #cba6f7; /* Dark slate for occupied */
+    padding: 0px 5px;
+    margin: 0px 1px;
+    min-width: 22px;
+}
+#tags.empty {
+    background-color: transparent;
+    color: #eba0ac; /* Muted gray for empty */
+    padding: 0px 5px;
+    margin: 0px 1px;
+    min-width: 18px;
+}
+#tags.urgent {
+    background-color: #fb4934;
+    color: #18181b;
+    border-radius: 10px;
+    padding: 0px 5px;
+    margin: 0px 1px;
+    min-width: 18px;
+}
+#tags:hover {
+    color: #e4e4e7;
+}
+
+/* ==================== Clock (Center) ==================== */
+/* Bold #e4e4e7, HH:MM format, visually centered */
+#clock {
+    color: #bac2de;
+    font-weight: bold;
+    padding: 0px 12px;
+    margin: 0px 6px;
+    text-align: center;
+}
+
+/* ==================== Right Block: Hypridle + Arch ==================== */
+/* Tight gaps (10px-14px between groups) for clock centering */
+#custom-hypridle {
+    color: #bac2de; /* Default: sleep icon 󰒲 */
+    background-color: transparent;
+    padding: 0px 6px;
+    margin: 0px 2px;
+    min-width: 42px;
+}
+/* Caffeine/paused state: mint green #4ade80 for 󰅶 icon */
+/* Requires HypridleIndicator.sh to output Pango markup: <span foreground='#4ade80'>󰅶</span> */
+
+#custom-menu {
+    color: #1793d1; /* Arch blue */
+    background-color: transparent;
+    padding: 0px 10px 0px 0px;  /* Extra right padding for notch ear clearance */
+    margin: 0px 0px 0px 3px;
+    min-width: 42px;
+}
+
+/* ==================== Layout Module (unused but defined) ==================== */
+#layout {
+    color: #a6e3a1;
+    background-color: transparent;
+    padding: 0px 8px;
+    margin: 0px 6px;
+    min-width: 30px;
+}
+
+/* ==================== Context Menu ==================== */
+menu {
+    background-color: #18181b;
+    border-color: #34343a;
+    border-radius: 10px;
+    font-size: 13px;
+}
+menuitem {
+    color: #e4e4e7;
+}
+menuitem:hover {
+    color: #18181b;
+    background-color: #a1a1aa;
+}

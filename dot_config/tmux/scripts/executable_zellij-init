@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+name=$(basename "$PWD")
+
+if [[ -n "${ZELLIJ-}" ]]; then
+  echo "Already inside zellij session: ${ZELLIJ_SESSION_NAME:-unknown}"
+  exit 0
+fi
+
+exec zellij --layout ~/.config/tmux/layouts/main.kdl attach -c "$name"

@@ -13,7 +13,6 @@
   "Markdown RelatedMatter": {
     "prefix": "Related",
     "body": [
-      "--- ",
       "# Related",
       "- [[${1}]]",
       "---"

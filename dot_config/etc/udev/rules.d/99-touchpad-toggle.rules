@@ -1,0 +1,1 @@
+ACTION=="add|change", SUBSYSTEM=="input", ATTRS{name}=="SYNA2BA6:00 06CB:CE2D Touchpad", RUN+="/bin/chgrp video /sys$devpath/inhibited", RUN+="/bin/chmod g+w /sys$devpath/inhibited"

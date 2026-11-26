@@ -1,0 +1,11 @@
+[Unit]
+Description=Kanata Keyboard Mapper
+Documentation=https://github.com/jtroo/kanata
+
+[Service]
+Environment=PATH=/usr/bin:/usr/local/bin
+ExecStart=/usr/bin/kanata -c %h/.config/kanata/config.kbd
+Restart=always
+
+[Install]
+WantedBy=default.target

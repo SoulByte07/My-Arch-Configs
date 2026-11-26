@@ -24,7 +24,7 @@ export PATH=$PATH:$HOME/go/bin
 [[ -n "$BUN_INSTALL" && -d "$BUN_INSTALL/bin" ]] && PATH="$BUN_INSTALL/bin:$PATH"
 
 # PNPM
-export PATH="$XDG_DATA_HOME/pnpm/bin:$PATH"
+export PATH="$XDG_DATA_HOME/pnpm/:$PATH"
 
 # User Scripts
 export PATH="$HOME/.local/bin:$PATH"

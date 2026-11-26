@@ -1,0 +1,13 @@
+[Unit]
+Description=Hyprsunset Nightlight Controller (%i)
+Documentation=man:systemd.service(5)
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/soul/.config/hypr/scripts/Hyprsunset.sh %i
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LIST_PROJECTS() {
+  local dir=$1
+  find "$dir" -type d \( \
+    -exec test -d {}/.git \; -print -prune -o \
+    -exec test -f {}/.git \; -print -prune -o \
+    -exec test -f {}/package.json \; -print -prune -o \
+    -exec test -f {}/Cargo.toml \; -print -prune -o \
+    -exec test -f {}/go.mod \; -print -prune -o \
+    -exec test -f {}/Gemfile \; -print -prune -o \
+    -exec test -f {}/Makefile \; -print -prune -o \
+    -exec test -f {}/CMakeLists.txt \; -print -prune -o \
+    -exec test -f {}/pom.xml \; -print -prune -o \
+    -exec test -f {}/pyproject.toml \; -print -prune -o \
+    -exec test -f {}/mix.exs \; -print -prune -o \
+    -exec test -f {}/rebar.config \; -print -prune \
+  \) 2>/dev/null
+}
+
+choice=$({
+  tmux list-sessions -F "#{session_name}" 2>/dev/null
+  echo "$HOME/99_tmp/AI"
+  LIST_PROJECTS "$HOME/01_Projects" 2>/dev/null
+  find "$HOME/.config" -mindepth 1 -maxdepth 1 -type d 2>/dev/null
+  echo "$HOME/04_Backups/0_Sync/Obsidian/Obsidian-Vault"
+  echo "$HOME/04_Backups/0_Sync/Obsidian/Obsidian-Vault/Research/GATE"
+  echo "$HOME/02_Resources/07_AI Chats/opencode"
+  echo "$HOME/02_Resources/07_AI Chats/Gemini"
+} | tv)
+
+[[ -z "$choice" ]] && exit 0
+
+if tmux has-session -t "$choice" 2>/dev/null; then
+  if [[ -n "${TMUX:-}" ]]; then
+    tmux switch-client -t "$choice"
+  else
+    exec tmux attach-session -t "$choice"
+  fi
+  exit 0
+fi
+
+name=$(basename "$choice")
+exec tmux new-session -s "$name" -c "$choice" \; \
+  kill-window -a \; \
+  rename-window -t "1" "" \; \
+  new-window -c "$choice" -n "󰚩" \; \
+  new-window -c "$choice" -n "" \; \
+  new-window -c "$choice" -n "" \; \
+  new-window -c "$choice" -n "󰮯" \; \
+  select-window -t "2"
